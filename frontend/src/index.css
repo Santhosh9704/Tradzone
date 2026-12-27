@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-soft text-ink-900 font-body antialiased overflow-x-hidden;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { background: #D9A82E; color: #fff; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-emerald-900 shadow-card transition hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/40 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-emerald-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200;
+  }
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-ink-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-white px-6 py-3 text-sm font-semibold text-emerald-900 transition hover:border-gold hover:text-gold-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/30;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-gold/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark;
+  }
+  .input {
+    @apply w-full rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-300 outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/15;
+  }
+  .input-error { @apply border-red-400 focus:border-red-400 focus:ring-red-100; }
+}
+
+/* Scroll-reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-ticker-x, .animate-floaty { animation: none !important; }
+}
+
+/* Subtle grid pattern for dark sections */
+.grid-dark {
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.grid-light {
+  background-image:
+    linear-gradient(rgba(5,45,32,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(5,45,32,.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Thin scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #F7F8F5; }
+::-webkit-scrollbar-thumb { background: #4E5B4E; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #D9A82E; }
