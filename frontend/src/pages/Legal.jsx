@@ -6,8 +6,8 @@ import { siteConfig } from '../config/site.js';
 function Block({ title, children }) {
   return (
     <div>
-      <h2 className="font-display text-xl font-bold text-ink-900">{title}</h2>
-      <div className="mt-2.5 space-y-3 text-[15px] leading-relaxed text-ink-500">{children}</div>
+      <h2 className="font-display text-xl font-bold text-teal-900">{title}</h2>
+      <div className="mt-2.5 space-y-3 text-[15px] leading-relaxed text-ink-600">{children}</div>
     </div>
   );
 }
@@ -19,7 +19,7 @@ export function PrivacyPolicy() {
       <PageHeader title="Privacy" highlight="Policy" description="How we handle the personal information you share with TradZone." />
       <section className="container-x max-w-4xl py-16">
         <Reveal className="space-y-10">
-          <p className="text-sm text-ink-400">Last updated: {new Date().getFullYear()} · This is a placeholder policy — have it reviewed by a legal professional before publication.</p>
+          <p className="text-sm text-ink-500">Last updated: {new Date().getFullYear()} · This is a placeholder policy — have it reviewed by a legal professional before publication.</p>
 
           <Block title="1. Who we are">
             <p>TradZone (“TradZone”, “we”, “us”) is a stock market education institute. This policy explains what personal information we collect through this website and how we use it.</p>
@@ -34,11 +34,11 @@ export function PrivacyPolicy() {
           </Block>
 
           <Block title="4. Sharing">
-            <p>Enquiry forms are processed through our email service provider (EmailJS or equivalent). We share information only with service providers needed to operate this website and deliver courses, or where required by law.</p>
+            <p>Enquiry forms are processed through our email service provider (EmailJS or equivalent) or your own email application. We share information only with service providers needed to operate this website and deliver courses, or where required by law.</p>
           </Block>
 
           <Block title="5. Your rights">
-            <p>You may ask us to access, correct or delete your personal information, or to stop contacting you, by reaching out via the contact details on the Contact page{siteConfig.email ? <> or at <a className="text-gold-dark underline" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></> : ''}. We will respond within a reasonable time.</p>
+            <p>You may ask us to access, correct or delete your personal information, or to stop contacting you, by reaching out via the contact details on the Contact page{siteConfig.email ? <> or at <a className="text-orange-700 underline decoration-orange/40 transition hover:text-orange-600" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></> : ''}. We will respond within a reasonable time.</p>
           </Block>
 
           <Block title="6. Cookies">
@@ -61,7 +61,7 @@ export function Terms() {
       <PageHeader title="Terms &" highlight="Conditions" description="The terms that govern use of this website and TradZone education services." />
       <section className="container-x max-w-4xl py-16">
         <Reveal className="space-y-10">
-          <p className="text-sm text-ink-400">Last updated: {new Date().getFullYear()} · This is a placeholder document — have it reviewed by a legal professional before publication.</p>
+          <p className="text-sm text-ink-500">Last updated: {new Date().getFullYear()} · This is a placeholder document — have it reviewed by a legal professional before publication.</p>
 
           <Block title="1. Educational purpose only">
             <p>TradZone provides stock market education. Nothing on this website or in our courses constitutes investment advice, research, a recommendation, or a solicitation to buy or sell any security or derivative. You remain solely responsible for your own decisions.</p>
@@ -72,7 +72,7 @@ export function Terms() {
           </Block>
 
           <Block title="3. Financial risk disclaimer">
-            <p>Trading and investing in financial markets involve substantial risk, including possible loss of principal. Derivatives such as futures and options carry additional risks. Please consider your financial situation carefully, seek independent professional advice where appropriate, and never participate with funds you cannot afford to lose. <strong className="text-emerald-700">Regulatory review flag:</strong> ensure all marketing claims comply with applicable SEBI advertising/intermediary norms before publication.</p>
+            <p>Trading and investing in financial markets involve substantial risk, including possible loss of principal. Derivatives such as futures and options carry additional risks. Please consider your financial situation carefully, seek independent professional advice where appropriate, and never participate with funds you cannot afford to lose. <strong className="text-orange-700">Regulatory review flag:</strong> ensure all marketing claims comply with applicable SEBI advertising/intermediary norms before publication.</p>
           </Block>
 
           <Block title="4. Course information">

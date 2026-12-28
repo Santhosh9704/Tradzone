@@ -10,6 +10,8 @@ online (instructor-led) and offline classroom courses across Beginner, Intermedi
 
 - React 18 + Vite 5 (JavaScript, functional components)
 - Tailwind CSS 3 · React Router DOM 6 · Lucide React icons
+- Stock-market hero video (`public/videos/stock-market-hero-loop.mp4`, 1920×1080, 16:9, 6.23 s seamless loop) with a JPEG poster fallback
+- Framer Motion (page transitions, scroll progress, mobile menu)
 - EmailJS for the enquiry form (configured via env vars — no keys in source)
 - Deploys to Vercel (SPA rewrites included in `vercel.json`)
 
@@ -17,13 +19,13 @@ online (instructor-led) and offline classroom courses across Beginner, Intermedi
 
 | Route | Page |
 |---|---|
-| `/` | Home — hero, featured courses, learning methods, why Tradzone, learning journey |
+| `/` | Home — video hero, about, learning pathway, learning methods, why TradZone, educational approach, contact CTA |
 | `/about` | About Us — mission, vision, teaching philosophy |
 | `/courses` | Courses — Beginner / Intermediate / Advanced cards + curriculum outline |
-| `/learning-methods` | Learning Methods — online vs classroom |
+| `/learning-methods` | Learning Methods — online vs classroom with illustrations |
 | `/why-tradzone` | Why Tradzone |
-| `/faqs` | FAQs (accordion) |
-| `/contact` | Contact — enquiry form, WhatsApp, map placeholder |
+| `/faqs` | FAQs (searchable, categorized accordion) |
+| `/contact` | Contact — enquiry form, WhatsApp, embedded Google Map |
 | `/privacy-policy`, `/terms` | Legal pages (+ educational & risk disclaimers) |
 
 ## Repository layout
@@ -67,9 +69,10 @@ All company-specific values live in **`frontend/src/config/site.js`** — fill i
    `phone`, `course_interest`, `preferred_mode`, `message`, `reply_to`).
 2. Copy `.env.example` to `.env.local` and set `VITE_EMAILJS_SERVICE_ID`,
    `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`.
-3. Until configured, the form runs in demo mode (simulated submission with full validation UX).
-   The form includes required/email/phone validation, loading & success states, error handling
-   and a honeypot spam trap.
+3. Until EmailJS is configured, submitting the form opens the visitor's email app with a
+   pre-filled enquiry addressed to the institute (no simulated success). The form includes
+   required/email/phone validation, loading & success states, error handling and a honeypot
+   spam trap.
 
 ## SEO & performance
 
@@ -82,14 +85,15 @@ All company-specific values live in **`frontend/src/config/site.js`** — fill i
 ```
 Tradzone/
   frontend/
-    public/          favicon.svg, logo.svg, og-image.svg, robots.txt, sitemap.xml
+    public/          favicon.svg, logo.svg, og-image.svg + og-image.png, robots.txt, sitemap.xml,
+                     videos/stock-market-hero-loop.mp4 + stock-market-hero-loop-poster.jpg
     src/
       config/site.js   ← placeholders: contact, WhatsApp, maps, socials, EmailJS
       data/            courses.js, faqs.js
       hooks/           useSEO.js
-      components/      Navbar, Footer, HeroSection, CourseCard, LearningMethodCard,
-                       FeatureCard, EnquiryForm, FAQAccordion, WhatsAppButton,
-                       SectionHeading, CallToAction, PageHeader, ChartIllustration, Reveal, Logo
+      components/      Navbar, Footer, Logo, HeroSection, HeroVisual, CourseCard, LearningMethodCard,
+                       MethodIllustration, FeatureCard, EnquiryForm, FAQAccordion, WhatsAppButton,
+                       SectionHeading, CallToAction, PageHeader, ScrollProgress, Reveal
       pages/           Home, About, Courses, LearningMethods, WhyTradzone, FAQs, Contact, Legal, NotFound
       App.jsx  main.jsx  index.css
     index.html  package.json  vite.config.js  tailwind.config.js  vercel.json
@@ -103,8 +107,19 @@ Tradzone/
 
 ## Design
 
-- Navy `#101C32` · Green `#18A878` · Light `#E9EEF5` · Poppins headings · Inter body
-- Original candlestick logo + SVG chart illustrations (no stock photos, no fake testimonials/stats)
+- Deep Teal `#013230` · Cream `#F3EBDD` · Orange `#FF6A1F` · Metallic Gold `#D9A82E` · Bull Green `#21B889`
+- Poppins headings · Inter body · official TradZone logo preserved
+- Hero uses the supplied 3D stock-market clip (`tz_video.mp4`, 2560×1440) as a full-bleed background
+  covering the entire hero section edge to edge (no card, border or rounded frame), with dark-teal gradient
+  overlays for legibility. For the web the clip is mirrored (candles travel right → left, leaving the left
+  side calm behind the copy), colour-graded so the candles sit on the brand palette (#21B889 green /
+  #FF6A1F orange), cleaned of its corner watermark, stripped of audio and scaled to 1920×1080. It plays
+  forward only (candles drift right → left, new candles enter from the right) as a seamless 6.23 s loop —
+  the loop point crossfades the tail into the opening frames — encoded with fast-start (~1.9 MB).
+- Playback: autoplay, muted, loop, playsInline, preload="metadata", no controls. A 1280×720 JPEG poster is
+  painted underneath for an instant first frame and serves as the fallback for reduced motion, load errors
+  or blocked autoplay.
+- Original SVG market illustrations (no stock photos, no fake testimonials/stats/fake live data)
 
 ## Deploy (Vercel)
 

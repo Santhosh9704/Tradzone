@@ -52,12 +52,20 @@ export const whatsappLink = () =>
     ? `https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(siteConfig.whatsappPrefill)}`
     : '/contact';
 
-export const mapsEmbedSrc = () =>
-  siteConfig.mapsQuery
-    ? siteConfig.mapsQuery.startsWith('http')
-      ? siteConfig.mapsQuery
-      : `https://www.google.com/maps?q=${encodeURIComponent(siteConfig.mapsQuery)}&output=embed`
-    : '';
+export const mapsEmbedSrc = () => {
+  if (!siteConfig.mapsQuery) return '';
+  if (siteConfig.mapsQuery.startsWith('http')) {
+    // Google Maps place links cannot be iframed directly (X-Frame-Options).
+    // Extract the place coordinates and use the embeddable output=embed endpoint.
+    const place = siteConfig.mapsQuery.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+    const view = siteConfig.mapsQuery.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    const coords = place || view;
+    return coords
+      ? `https://www.google.com/maps?q=${coords[1]},${coords[2]}&z=17&output=embed`
+      : `https://www.google.com/maps?q=${encodeURIComponent(siteConfig.city || 'TradZone')}&output=embed`;
+  }
+  return `https://www.google.com/maps?q=${encodeURIComponent(siteConfig.mapsQuery)}&output=embed`;
+};
 
 /** Clickable Google Maps link (opens in new tab). */
 export const mapsLink = () => siteConfig.mapsQuery || '';

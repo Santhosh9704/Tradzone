@@ -33,10 +33,10 @@ const methods = [
 ];
 
 const compare = [
-  { icon: Wifi, t: 'Same curriculum', s: 'Both modes follow the identical structured syllabus and level sequence.' },
-  { icon: Users, t: 'Instructor-led', s: 'Every session is taught live — online or in the classroom — never pre-recorded filler.' },
-  { icon: HelpCircle, t: 'Doubt-solving', s: 'Ask questions during sessions and get concepts explained until they are clear.' },
-  { icon: CalendarClock, t: 'Choose your fit', s: 'Pick online flexibility or classroom interaction — enquire for current batch details.' },
+  { icon: Wifi, title: 'Same curriculum', text: 'Both modes follow the identical structured syllabus and level sequence.' },
+  { icon: Users, title: 'Instructor-led', text: 'Every session is taught live — online or in the classroom — never pre-recorded filler.' },
+  { icon: HelpCircle, title: 'Doubt-solving', text: 'Ask questions during sessions and get concepts explained until they are clear.' },
+  { icon: CalendarClock, title: 'Choose your fit', text: 'Pick online flexibility or classroom interaction — enquire for current batch details.' },
 ];
 
 export default function LearningMethods() {
@@ -57,14 +57,14 @@ export default function LearningMethods() {
         </div>
       </section>
 
-      <section className="bg-emerald-50 py-20">
+      <section className="bg-cream-100 py-20">
         <div className="container-x">
           <SectionHeading eyebrow="What Both Modes Share" title="Same teaching standards," highlight="either way" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-            {compare.map((f, i) => <FeatureCard key={f.t} {...f} index={i} />)}
+            {compare.map((f, i) => <FeatureCard key={f.title} {...f} index={i} />)}
           </div>
           <Reveal className="mt-10">
-            <p className="mx-auto max-w-3xl rounded-2xl bg-white px-6 py-5 text-center text-sm leading-relaxed text-ink-500 shadow-card">
+            <p className="mx-auto max-w-3xl rounded-2xl border border-line bg-cream-50 px-6 py-5 text-center text-sm leading-relaxed text-ink-600 shadow-card">
               Batch timings and availability depend on the course level and mode. When you enquire, tell us your preferred
               mode and schedule constraints — we will confirm what is currently running.
             </p>
@@ -72,7 +72,9 @@ export default function LearningMethods() {
         </div>
       </section>
 
-      <div className="pt-20"><CallToAction title="Online or offline?" text="Tell us your preference (or your doubts) in the enquiry form — we will confirm the available batches for your chosen course level." /></div>
+      <div className="bg-cream pt-16">
+        <CallToAction title="Online or offline?" text="Tell us your preference (or your doubts) in the enquiry form — we will confirm the available batches for your chosen course level." />
+      </div>
     </>
   );
 }

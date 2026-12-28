@@ -3,7 +3,11 @@ import { useEffect } from 'react';
 /** Sets unique title, meta description and Open Graph tags per page. */
 export default function useSEO(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} | Tradzone` : 'Tradzone — Stock Market Education';
+    document.title = !title
+      ? 'TradZone — Master the Markets | Stock Market Education'
+      : /trad\s*zone/i.test(title)
+        ? title.replace(/\bTradzone\b/g, 'TradZone')
+        : `${title} | TradZone`;
     const setMeta = (selector, attr, value) => {
       if (!value) return;
       let el = document.head.querySelector(selector);

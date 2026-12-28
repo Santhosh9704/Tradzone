@@ -5,31 +5,39 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply bg-soft text-ink-900 font-body antialiased overflow-x-hidden;
+    @apply bg-cream text-ink-900 font-body antialiased overflow-x-hidden;
   }
   h1, h2, h3, h4 { @apply font-display; }
-  ::selection { background: #D9A82E; color: #fff; }
+  ::selection { background: #FF6A1F; color: #FBF8F2; }
+  :focus-visible { outline-color: #FF6A1F; }
 }
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-emerald-900 shadow-card transition hover:bg-gold-light hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/40 disabled:opacity-60 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3 text-sm font-semibold text-white shadow-orange transition hover:bg-orange-600 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange/35 disabled:opacity-60 disabled:pointer-events-none;
   }
-  .btn-emerald {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-emerald-900 px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-emerald-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200;
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal-900 px-6 py-3 text-sm font-semibold text-cream-50 shadow-card transition hover:bg-teal-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:opacity-60 disabled:pointer-events-none;
   }
-  .btn-navy {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-ink-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200;
+  .btn-cream {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cream-50 px-6 py-3 text-sm font-semibold text-teal-900 shadow-card transition hover:bg-white hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-cream-200 disabled:opacity-60 disabled:pointer-events-none;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-white px-6 py-3 text-sm font-semibold text-emerald-900 transition hover:border-gold hover:text-gold-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/30;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-teal-900/20 bg-transparent px-6 py-3 text-sm font-semibold text-teal-900 transition hover:border-orange hover:text-orange-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange/25;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-200/30 bg-white/5 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:border-orange-400 hover:bg-orange/10 hover:text-white hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange/30;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-gold/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-dark;
+    @apply inline-flex items-center gap-2 rounded-full bg-orange/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700;
+  }
+  .eyebrow-dark {
+    @apply bg-gold/10 text-gold-light ring-1 ring-gold/25;
   }
   .input {
-    @apply w-full rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-300 outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/15;
+    @apply w-full rounded-xl border border-line bg-cream-50 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 outline-none transition focus:border-orange focus:bg-white focus:ring-4 focus:ring-orange/15;
   }
   .input-error { @apply border-red-400 focus:border-red-400 focus:ring-red-100; }
 }
@@ -39,25 +47,31 @@
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-ticker-x, .animate-floaty { animation: none !important; }
+  .animate-ticker-x, .animate-floaty, .animate-rise { animation: none !important; }
 }
 
-/* Subtle grid pattern for dark sections */
+/* Subtle grid patterns for dark & light sections */
 .grid-dark {
   background-image:
-    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(243,235,221,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243,235,221,.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 .grid-light {
   background-image:
-    linear-gradient(rgba(5,45,32,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(5,45,32,.06) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(1,50,48,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(1,50,48,.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Thin scrollbar */
+/* Fade the grid out towards edges */
+.grid-mask {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+}
+
+/* Thin branded scrollbar */
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #F7F8F5; }
-::-webkit-scrollbar-thumb { background: #4E5B4E; border-radius: 8px; }
-::-webkit-scrollbar-thumb:hover { background: #D9A82E; }
+::-webkit-scrollbar-track { background: #F3EBDD; }
+::-webkit-scrollbar-thumb { background: #195850; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #FF6A1F; }

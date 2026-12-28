@@ -8,13 +8,12 @@ export const courseLevels = [
     description:
       'Introduction to stock market fundamentals and financial market concepts.',
     topics: [
-      'Stock Market Fundamentals',
+      'Stock market fundamentals',
       'Introduction to NSE and BSE',
-      'Demat and Trading Accounts',
-      'Market Terminology',
-      'Basic Investment Concepts',
+      'Demat and trading account concepts',
+      'Basic market terminology',
+      'Introduction to charts',
     ],
-    accent: 'bg-emerald-900',
     idealFor: 'Complete beginners, students and first-time market participants.',
   },
   {
@@ -26,13 +25,12 @@ export const courseLevels = [
     description:
       'Learn chart reading, technical analysis and established market techniques.',
     topics: [
-      'Technical Analysis',
-      'Candlestick Patterns',
-      'Chart Patterns',
-      'Technical Indicators',
-      'Fundamental Analysis',
+      'Technical analysis',
+      'Candlestick patterns',
+      'Chart patterns',
+      'Technical indicators',
+      'Fundamental analysis concepts',
     ],
-    accent: 'bg-emerald-800',
     idealFor: 'Learners who know the basics and want a method to study charts and companies.',
   },
   {
@@ -44,13 +42,12 @@ export const courseLevels = [
     description:
       'Develop knowledge of derivatives, advanced market concepts and disciplined risk management.',
     topics: [
-      'Advanced Technical Analysis',
-      'Futures and Options Concepts',
-      'Options Trading Education',
-      'Risk Management',
-      'Advanced Market Strategies',
+      'Advanced technical analysis',
+      'Futures and options concepts',
+      'Derivatives education',
+      'Advanced market concepts',
+      'Risk management',
     ],
-    accent: 'bg-emerald-700',
     idealFor: 'Experienced learners seeking advanced concepts and structured risk education.',
   },
 ];
