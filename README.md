@@ -138,23 +138,35 @@ Tradzone/
 
 ## Deploy (Vercel)
 
-Set the Vercel project's **Root Directory to `frontend`** (the `vercel.json` SPA rewrites live there), then:
+Two Vercel projects are linked (each directory has its own git-ignored `.vercel/project.json`):
+
+- **Frontend** — project `tradzone`, root `frontend/` → https://frontend-one-rosy-48.vercel.app
+  (and https://tradzone-santhosh-kumars-projects-e9ac544f.vercel.app)
+  Production env: `VITE_API_URL=https://tradzone-api.vercel.app`
+- **Backend API** — project `tradzone-api`, root `backend/` → https://tradzone-api.vercel.app
+  Serverless handlers in `backend/api/` call the same `requestHandler` as the local HTTP server.
+  Production env (set in Vercel, never committed): `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`,
+  `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`, `ENQUIRY_RECEIVER_EMAIL`, `WHATSAPP_NUMBER`,
+  `CORS_ORIGINS`, `TRUST_PROXY=true`, `NODE_ENV=production`. `backend/.vercelignore` excludes `.env*`.
+
+Redeploy (API first, then frontend):
 
 ```bash
-cd frontend
-vercel --prod   # or import the GitHub repo in the Vercel dashboard
+cd backend
+vercel --prod --yes     # https://tradzone-api.vercel.app
+
+cd ../frontend
+vercel --prod --yes     # https://frontend-one-rosy-48.vercel.app
 ```
 
-The backend must be hosted separately (any Node ≥18 host) with the SMTP env vars set. Then set
-`VITE_API_URL` to the backend origin in the Vercel project settings (for example
-`https://api.your-domain.com`), add the frontend origin to the backend's `CORS_ORIGINS`, and
-redeploy. Without `VITE_API_URL`, the deployed frontend calls `/api` on its own origin, which the
-static Vercel deployment does not serve.
+When adding a new frontend origin, add it to `CORS_ORIGINS` in the `tradzone-api` project and
+redeploy the API. Without `VITE_API_URL`, the deployed frontend calls `/api` on its own origin,
+which the static frontend deployment does not serve.
 
 ## Before publishing — checklist
 
 - [ ] Fill real phone/email/address/WhatsApp/socials in `src/config/site.js`
-- [ ] Configure SMTP env vars in `backend/.env`, host the backend, set `VITE_API_URL` + `CORS_ORIGINS`
-- [ ] Test a real enquiry end-to-end (email to `tradzone05@gmail.com` + WhatsApp prefill)
+- [x] Configure SMTP env vars in `backend/.env` and the Vercel API project, set `VITE_API_URL` + `CORS_ORIGINS`
+- [x] Test a real enquiry end-to-end (email to `tradzone05@gmail.com` + WhatsApp prefill)
 - [ ] Legal review of Privacy Policy / Terms (placeholders) and SEBI marketing-claims compliance
 - [ ] Update domain in `public/sitemap.xml` and `public/robots.txt`

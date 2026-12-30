@@ -32,8 +32,10 @@ export function getMissingEmailConfig() {
   const host = config.smtp.host.toLowerCase();
   const isLocalRelay = !host || ['localhost', '127.0.0.1', '::1'].includes(host);
   const needsAuth = !isLocalRelay && Boolean(host);
-  if (!config.smtp.user && (!config.smtp.pass || needsAuth)) missing.push('SMTP_USER');
-  if (!config.smtp.pass && (needsAuth || Boolean(config.smtp.user))) missing.push('SMTP_PASS');
+  if (needsAuth || Boolean(config.smtp.user) || Boolean(config.smtp.pass)) {
+    if (!config.smtp.user) missing.push('SMTP_USER');
+    if (!config.smtp.pass) missing.push('SMTP_PASS');
+  }
   return missing;
 }
 

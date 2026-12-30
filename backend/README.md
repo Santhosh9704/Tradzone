@@ -115,10 +115,20 @@ CORS allows only origins listed in `CORS_ORIGINS`; requests without an `Origin` 
 - SMTP credentials stay in env vars; provider error details are logged server-side only.
 - Guards are in-memory for a single instance; use a shared store if you run multiple replicas.
 
+## Deploy to Vercel
+
+The API also deploys as a Vercel serverless project (`tradzone-api`, https://tradzone-api.vercel.app).
+`api/health.js` and `api/enquiries.js` wrap the same `requestHandler` used by the local HTTP server.
+Set the SMTP/receiver/WhatsApp variables, `CORS_ORIGINS` (frontend origins), `TRUST_PROXY=true`
+and `NODE_ENV=production` in the Vercel project, then run `vercel --prod --yes` from `backend/`.
+`SMTP_PASS` is stored as a Vercel Secret; `.env*` files are excluded via `.vercelignore` and never
+uploaded or committed.
+
 ## Structure
 
 ```
 backend/
+  api/                     Vercel serverless entry points (health.js, enquiries.js)
   src/
     config.js              env-based config (server, CORS, SMTP, limits)
     app.js                 HTTP server + route table + CORS + JSON errors

@@ -56,6 +56,35 @@ function readJsonBody(req) {
       return;
     }
 
+    // Serverless platforms (e.g. Vercel) may pre-parse the JSON body into req.body.
+    if (req.body !== undefined && req.body !== null) {
+      if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+        const size = Buffer.byteLength(JSON.stringify(req.body));
+        if (size > config.maxBodyBytes) {
+          reject(new HttpError(413, 'Request body is too large.'));
+          return;
+        }
+        resolve(req.body);
+        return;
+      }
+      const rawBody = Buffer.isBuffer(req.body) ? req.body.toString('utf8') : String(req.body);
+      if (Buffer.byteLength(rawBody) > config.maxBodyBytes) {
+        reject(new HttpError(413, 'Request body is too large.'));
+        return;
+      }
+      const trimmed = rawBody.trim();
+      if (!trimmed) {
+        reject(new HttpError(400, 'Request body is required.'));
+        return;
+      }
+      try {
+        resolve(JSON.parse(trimmed));
+      } catch {
+        reject(new HttpError(400, 'Request body must be valid JSON.'));
+      }
+      return;
+    }
+
     const chunks = [];
     let size = 0;
     let settled = false;
