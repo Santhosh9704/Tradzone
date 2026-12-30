@@ -34,7 +34,7 @@ export function PrivacyPolicy() {
           </Block>
 
           <Block title="4. Sharing">
-            <p>Enquiry forms are processed through our email service provider (EmailJS or equivalent) or your own email application. We share information only with service providers needed to operate this website and deliver courses, or where required by law.</p>
+            <p>Enquiry forms are processed through our backend and email service provider so your enquiry can be delivered to TradZone&apos;s business inbox. After the email is sent, you can choose to open WhatsApp with your details pre-filled — the WhatsApp message is only sent when you press Send, and WhatsApp&apos;s own privacy policy applies. We share information only with service providers needed to operate this website and deliver courses, or where required by law.</p>
           </Block>
 
           <Block title="5. Your rights">

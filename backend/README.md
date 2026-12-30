@@ -1,21 +1,27 @@
-# Tradzone Backend
+# TradZone Backend API
 
-Backend API service for Tradzone. **Starter only — not yet wired to the frontend.**
-The current website (in `../frontend`) handles enquiries via EmailJS; this service exists
-so backend features (e.g. an enquiries API, newsletter) can be added later without
-restructuring the project.
+Node.js API service for the TradZone website. It handles course enquiries:
+validates and sanitizes input, applies rate limiting / duplicate protection / a honeypot,
+emails the enquiry to **`tradzone05@gmail.com`** via Nodemailer SMTP, and reports success
+only after the email provider accepts the message. The frontend then opens WhatsApp
+(`919751520108`) with the enquiry details pre-filled.
 
 ## Stack
 
-- Node.js (≥ 18) built-in `http` server — **zero dependencies**, nothing to install.
-- ES modules, config via environment variables (see `.env.example`).
+- Node.js (≥18) built-in `http` server (no Express framework in this repo)
+- Nodemailer (SMTP) for email delivery
+- dotenv for loading `backend/.env` in local development
+- ES modules, configuration via environment variables only
 
 ## Run
 
 ```bash
 cd backend
-npm start        # http://127.0.0.1:5000
-npm run dev      # same, with --watch auto-restart
+npm install
+cp .env.example .env    # fill in SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, EMAIL_FROM
+npm start               # http://127.0.0.1:5000
+npm run dev             # same, with --watch auto-restart
+npm run check:email     # verify SMTP config + connection without sending an email
 ```
 
 Health check:
@@ -25,26 +31,109 @@ curl http://127.0.0.1:5000/api/health
 # {"status":"ok","service":"tradzone-api","uptime":12.3}
 ```
 
+## Email configuration (Gmail example)
+
+Use a verified sender and an app-specific password — never commit real credentials.
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=tradzone05@gmail.com
+SMTP_PASS=<16-character Google App Password, no spaces>
+EMAIL_FROM=tradzone05@gmail.com
+ENQUIRY_RECEIVER_EMAIL=tradzone05@gmail.com
+WHATSAPP_NUMBER=919751520108
+```
+
+Gmail App Passwords require 2-Step Verification on the Google account. To use another SMTP
+provider, set that provider's host/port/credentials and a sender address verified with it.
+The service starts even when SMTP variables are missing, logs which variables are missing,
+and returns `503` for enquiry attempts until it is configured. Run `npm run check:email` after
+editing `backend/.env` to confirm the variables load and the SMTP login works (it never prints
+the password). `backend/.env` is loaded relative to the backend folder regardless of the
+working directory the server is started from.
+
+## API
+
+### `POST /api/enquiries`
+
+Request (`Content-Type: application/json`):
+
+```json
+{
+  "name": "Priya Sharma",
+  "phone": "+91 98765 43210",
+  "email": "priya@example.com",
+  "course": "Beginner Level — Foundation of Stock Market",
+  "mode": "Online",
+  "message": "Please share batch details.",
+  "website": "",
+  "submissionId": "uuid-from-the-form"
+}
+```
+
+- `name` 2–100 chars · `phone` Indian 10-digit mobile (starts 6–9; accepts `+91`, `0` prefix)
+  · `email` valid address · `course` required · `mode` `Online` or `Offline`
+  · `message` optional up to 1000 chars · `website` honeypot (must be empty)
+  · `submissionId` optional idempotency key
+- Success `200`:
+
+```json
+{ "success": true, "message": "Enquiry email sent successfully" }
+```
+
+The email subject is **`New Course Enquiry - TradZone`**; the body lists the customer's name,
+phone, email, course, mode, message, submission date/time (IST) and
+`Company: TradZone Trading Institute`. `Reply-To` is set to the customer's email.
+
+Errors:
+
+| Status | Meaning |
+|---|---|
+| `400` | invalid JSON / empty body / honeypot rejected |
+| `413` | request body larger than 16 KB |
+| `415` | `Content-Type` is not `application/json` |
+| `422` | validation errors (`errors` object has per-field messages) |
+| `409` | duplicate or in-progress submission |
+| `429` | rate limit exceeded (`Retry-After` header) |
+| `502` | SMTP provider rejected the message or could not be reached |
+| `503` | SMTP environment configuration missing |
+| `403` | browser `Origin` not listed in `CORS_ORIGINS` |
+
+CORS allows only origins listed in `CORS_ORIGINS`; requests without an `Origin` header
+(curl, server-to-server) are allowed.
+
+## Reliability & security
+
+- Backend validation/sanitization mirrors the frontend; control characters stripped and HTML
+  escaped in the email template.
+- Per-IP sliding-window rate limit (default 5 enquiries / 10 minutes, configurable).
+- Duplicate guard: content fingerprint + `submissionId` reserved while sending, remembered for
+  a short window (default 2 minutes); failed sends release the reservation so retries work.
+- Honeypot field `website`; request body capped at 16 KB.
+- SMTP credentials stay in env vars; provider error details are logged server-side only.
+- Guards are in-memory for a single instance; use a shared store if you run multiple replicas.
+
 ## Structure
 
 ```
 backend/
   src/
-    config.js      env-based config (PORT, HOST, CORS_ORIGINS)
-    app.js         HTTP server + route table + CORS
-    server.js      entry point (listen)
+    config.js              env-based config (server, CORS, SMTP, limits)
+    app.js                 HTTP server + route table + CORS + JSON errors
+    server.js              entry point (listen)
     routes/
-      health.js    GET /api/health
+      health.js            GET /api/health
+      enquiries.js         POST /api/enquiries
+    services/
+      emailService.js      Nodemailer transport, validation of provider acceptance, email templates
+      enquiryStore.js      duplicate-submission guard
+    lib/
+      validation.js        sanitization + field validation
+      rateLimiter.js       per-IP sliding-window rate limiter
   .env.example
   package.json
 ```
 
-## Adding an endpoint
-
-1. Create a handler in `src/routes/` (e.g. `enquiries.js`).
-2. Register it in the route table in `src/app.js`.
-3. Keep secrets in env vars only — never hardcode credentials.
-
-> Before connecting this API to the frontend or storing enquiries, add input
-> validation, rate limiting / spam protection, and decide on a database + hosting.
 > Education-only rules still apply: no tips, no guaranteed returns, no personalised advice.

@@ -13,7 +13,7 @@ export const siteConfig = {
   // Company contact information (configurable — verify locality spelling before final publish).
   phoneDisplay: '79047 59527',
   phoneHref: 'tel:+917904759527',
-  email: 'Tradzone05@gmail.com',
+  email: 'tradzone05@gmail.com',
   addressLines: [
     'No. 6, Thandhai Periyar Street,',
     'Oil Mill, Rajivpuram,',
@@ -36,16 +36,7 @@ export const siteConfig = {
     linkedin: '',
     telegram: '',
   },
-
-  emailjs: {
-    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
-    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
-    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '',
-  },
 };
-
-export const isEmailConfigured = () =>
-  Boolean(siteConfig.emailjs.serviceId && siteConfig.emailjs.templateId && siteConfig.emailjs.publicKey);
 
 export const whatsappLink = () =>
   siteConfig.whatsappNumber

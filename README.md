@@ -12,8 +12,8 @@ online (instructor-led) and offline classroom courses across Beginner, Intermedi
 - Tailwind CSS 3 · React Router DOM 6 · Lucide React icons
 - Stock-market hero video (`public/videos/stock-market-hero-loop.mp4`, 1920×1080, 16:9, 6.23 s seamless loop) with a JPEG poster fallback
 - Framer Motion (page transitions, scroll progress, mobile menu)
-- EmailJS for the enquiry form (configured via env vars — no keys in source)
-- Deploys to Vercel (SPA rewrites included in `vercel.json`)
+- Enquiry API in `backend/` (Node HTTP server + Nodemailer SMTP) — emails each enquiry to `tradzone05@gmail.com`, then the frontend opens WhatsApp with a pre-filled message
+- Frontend deploys to Vercel (SPA rewrites included in `vercel.json`); backend runs as a separate Node service
 
 ## Pages
 
@@ -32,25 +32,27 @@ online (instructor-led) and offline classroom courses across Beginner, Intermedi
 
 ```
 Tradzone/
-  frontend/   ← the website (React + Vite) — everything below refers to this folder
-  backend/    ← API service starter (Node, zero deps — not yet wired to the frontend)
+  frontend/   ← the website (React + Vite)
+  backend/    ← enquiry API (Node + Nodemailer SMTP) — required by the Contact/Home enquiry forms
 ```
 
 ## Run locally
 
-```bash
-cd frontend
-npm install      # first run only
-npm run dev      # http://localhost:5173
-npm run build    # production build → frontend/dist/
-npm run preview  # preview the production build
-```
-
-Backend (optional, standalone starter):
+Start the backend first, then the frontend:
 
 ```bash
+# Terminal 1 — backend (http://127.0.0.1:5000)
 cd backend
-npm start        # http://127.0.0.1:5000/api/health
+npm install                 # first run only
+copy .env.example .env      # then fill in SMTP_HOST / SMTP_USER / SMTP_PASS / EMAIL_FROM
+npm start                   # GET http://127.0.0.1:5000/api/health
+
+# Terminal 2 — frontend (http://localhost:5173)
+cd frontend
+npm install                 # first run only
+npm run dev                 # /api requests are proxied to http://127.0.0.1:5000
+npm run build               # production build → frontend/dist/
+npm run preview             # preview the production build
 ```
 
 ## Configure (before launch)
@@ -63,16 +65,25 @@ All company-specific values live in **`frontend/src/config/site.js`** — fill i
 - `mapsQuery` — e.g. `"Tradzone, <City>"`. Until set, the Contact page shows a placeholder panel.
 - `socials` — Instagram / YouTube / LinkedIn / Facebook / Telegram URLs (empty = hidden).
 
-### Enquiry form (EmailJS)
+### Enquiry form (backend email + WhatsApp)
 
-1. Create an EmailJS account, email service and template (fields: `from_name`, `from_email`,
-   `phone`, `course_interest`, `preferred_mode`, `message`, `reply_to`).
-2. Copy `.env.example` to `.env.local` and set `VITE_EMAILJS_SERVICE_ID`,
-   `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`.
-3. Until EmailJS is configured, submitting the form opens the visitor's email app with a
-   pre-filled enquiry addressed to the institute (no simulated success). The form includes
-   required/email/phone validation, loading & success states, error handling and a honeypot
-   spam trap.
+1. Configure SMTP in `backend/.env` (see `backend/.env.example`). For Gmail, use an App Password
+   (requires 2-Step Verification) — never the normal account password:
+   `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_SECURE=true`,
+   `SMTP_USER=tradzone05@gmail.com`, `SMTP_PASS=<16-character app password>`,
+   `EMAIL_FROM=tradzone05@gmail.com`, `ENQUIRY_RECEIVER_EMAIL=tradzone05@gmail.com`.
+   Run `npm run check:email` in `backend/` to verify the SMTP login before testing the form.
+2. Each valid submission goes to `POST /api/enquiries`. The backend validates and sanitizes the
+   fields, applies rate limiting, duplicate protection and a honeypot check, then sends the email
+   with Nodemailer. Success is returned only after the SMTP provider accepts the message.
+3. Only after that confirmation does the frontend navigate a pre-reserved tab to
+   `https://wa.me/919751520108?text=<encoded enquiry details>`. If the tab was blocked, the success
+   card shows an **Open WhatsApp** button. The customer presses Send manually.
+4. Frontend env (optional): `VITE_API_URL` — leave empty for same-origin `/api` (dev proxy),
+   or set the full backend origin when the API is hosted separately. `API_PROXY_TARGET` overrides
+   the local dev proxy target (default `http://127.0.0.1:5000`).
+5. If email delivery fails, the reserved WhatsApp tab is closed, an error is shown and nothing is
+   marked as sent. The form resets after a successful submission.
 
 ## SEO & performance
 
@@ -88,9 +99,11 @@ Tradzone/
     public/          favicon.svg, logo.svg, og-image.svg + og-image.png, robots.txt, sitemap.xml,
                      videos/stock-market-hero-loop.mp4 + stock-market-hero-loop-poster.jpg
     src/
-      config/site.js   ← placeholders: contact, WhatsApp, maps, socials, EmailJS
+      config/site.js   ← contact, WhatsApp, maps, socials
       data/            courses.js, faqs.js
       hooks/           useSEO.js
+      lib/enquiry.js   validation, Indian mobile normalization, WhatsApp message builder
+      services/        enquiryApi.js (POST /api/enquiries client)
       components/      Navbar, Footer, Logo, HeroSection, HeroVisual, CourseCard, LearningMethodCard,
                        MethodIllustration, FeatureCard, EnquiryForm, FAQAccordion, WhatsAppButton,
                        SectionHeading, CallToAction, PageHeader, ScrollProgress, Reveal
@@ -98,10 +111,12 @@ Tradzone/
       App.jsx  main.jsx  index.css
     index.html  package.json  vite.config.js  tailwind.config.js  vercel.json
   backend/
-    src/config.js    env-based config (PORT, HOST, CORS_ORIGINS)
+    src/config.js    env-based config (server, CORS, SMTP, rate limits)
     src/app.js       HTTP server + route table + CORS
     src/server.js    entry point
-    src/routes/      health.js (GET /api/health) — add feature routes here
+    src/routes/      health.js (GET /api/health), enquiries.js (POST /api/enquiries)
+    src/services/    emailService.js (Nodemailer), enquiryStore.js (duplicate guard)
+    src/lib/         validation.js, rateLimiter.js
     package.json  .env.example
 ```
 
@@ -130,11 +145,16 @@ cd frontend
 vercel --prod   # or import the GitHub repo in the Vercel dashboard
 ```
 
-Set the `VITE_EMAILJS_*` env vars in Vercel project settings if using EmailJS.
+The backend must be hosted separately (any Node ≥18 host) with the SMTP env vars set. Then set
+`VITE_API_URL` to the backend origin in the Vercel project settings (for example
+`https://api.your-domain.com`), add the frontend origin to the backend's `CORS_ORIGINS`, and
+redeploy. Without `VITE_API_URL`, the deployed frontend calls `/api` on its own origin, which the
+static Vercel deployment does not serve.
 
 ## Before publishing — checklist
 
 - [ ] Fill real phone/email/address/WhatsApp/socials in `src/config/site.js`
-- [ ] Configure EmailJS env vars and test a real enquiry end-to-end
+- [ ] Configure SMTP env vars in `backend/.env`, host the backend, set `VITE_API_URL` + `CORS_ORIGINS`
+- [ ] Test a real enquiry end-to-end (email to `tradzone05@gmail.com` + WhatsApp prefill)
 - [ ] Legal review of Privacy Policy / Terms (placeholders) and SEBI marketing-claims compliance
 - [ ] Update domain in `public/sitemap.xml` and `public/robots.txt`
