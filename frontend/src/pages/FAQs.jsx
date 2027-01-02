@@ -9,7 +9,7 @@ import useSEO from '../hooks/useSEO.js';
 import { faqs, faqCategories } from '../data/faqs.js';
 
 export default function FAQs() {
-  useSEO('FAQs — Stock Market Education Questions Answered', 'Answers about TradZone stock market education: beginners, online and offline classes, available courses, fees enquiries and why we do not provide investment advice.');
+  useSEO();
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -30,7 +30,7 @@ export default function FAQs() {
       <PageHeader
         title="Frequently Asked"
         highlight="Questions"
-        description="Everything learners usually ask before joining TradZone — courses, modes, fees enquiries and our no-advice stance."
+        description="Everything learners usually ask before joining TradZone — courses, learning modes, classes in Tiruvallur and online for Chennai and Tamil Nadu, fees enquiries and our no-advice stance."
       />
 
       <section className="container-x py-20">
@@ -81,7 +81,7 @@ export default function FAQs() {
             })}
           </div>
 
-          <p className="mt-4 text-center text-[13px] text-ink-500" aria-live="polite">
+          <p className="mt-4 text-center text-[13px] text-ink-600" aria-live="polite">
             Showing {filtered.length} of {faqs.length} questions
           </p>
         </Reveal>

@@ -28,7 +28,7 @@ export default function CourseCard({ course, index = 0 }) {
             <span className="rounded-full bg-gold px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-teal-900">
               {course.step}
             </span>
-            <span className="rounded-full bg-orange px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+            <span className="rounded-full bg-orange px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-teal-950">
               {course.level}
             </span>
           </div>
@@ -63,7 +63,7 @@ export default function CourseCard({ course, index = 0 }) {
           <Link
             to={`/contact?course=${encodeURIComponent(course.title)}`}
             className="btn-primary mt-auto w-full !py-3"
-            aria-label={`Enquire about ${course.title}`}
+            aria-label={`Enquire About Course — ${course.title}`}
           >
             Enquire About Course <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </Link>

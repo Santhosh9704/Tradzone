@@ -3,7 +3,7 @@ import { Compass } from 'lucide-react';
 import useSEO from '../hooks/useSEO.js';
 
 export default function NotFound() {
-  useSEO('Page Not Found', 'The page you are looking for does not exist on TradZone.');
+  useSEO();
   return (
     <section className="container-x py-24 text-center">
       <span className="mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-teal-900/5 text-teal-700">

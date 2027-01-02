@@ -6,7 +6,7 @@ import useSEO from '../hooks/useSEO.js';
 import { siteConfig, whatsappLink, mapsEmbedSrc, mapsLink, mapsDirectionsLink } from '../config/site.js';
 
 export default function Contact() {
-  useSEO('Contact Us — Enquire About Stock Market Courses | TradZone', 'Enquire about TradZone stock market courses, fees and batches. Choose Online or Offline learning, or reach us on WhatsApp.');
+  useSEO();
 
   const { phoneDisplay, phoneHref, email, addressLines, socialLinks, whatsappNumber } = siteConfig;
   const mapSrc = mapsEmbedSrc();
@@ -47,7 +47,7 @@ export default function Contact() {
       <PageHeader
         title="Contact"
         highlight="Us"
-        description="Enquire about courses, fees and batches — online or offline. We respond to every genuine enquiry."
+        description="Enquire about courses, fees and batches — online or offline. Classroom training is at our Tiruvallur centre; online classes are available to learners in Chennai and across Tamil Nadu."
       />
 
       <section className="container-x grid gap-12 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-20">
@@ -63,7 +63,7 @@ export default function Contact() {
             <EnquiryForm />
           </Reveal>
           <Reveal delay={160} className="mt-6">
-            <p className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink-500">
+            <p className="flex items-start gap-2.5 text-[13px] leading-relaxed text-ink-600">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
               Response times depend on training hours — enquiries received outside hours are answered on the next working day.
             </p>
@@ -80,8 +80,9 @@ export default function Contact() {
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-teal-900 text-gold"><c.icon className="h-5 w-5" /></span>
                     <h3 className="mt-4 font-display text-base font-bold text-teal-900">{c.title}</h3>
                     {c.bodyHref ? (
-                      <a href={c.bodyHref} target="_blank" rel="noopener noreferrer" className="mt-1.5 text-sm leading-relaxed text-ink-600 transition hover:text-orange-700 hover:underline" aria-label={`View ${c.title} on Google Maps`}>
+                      <a href={c.bodyHref} target="_blank" rel="noopener noreferrer" className="mt-1.5 text-sm leading-relaxed text-ink-600 transition hover:text-orange-700 hover:underline">
                         {c.body}
+                        <span className="sr-only"> (opens Google Maps in a new tab)</span>
                       </a>
                     ) : (
                       <p className="mt-1.5 text-sm leading-relaxed text-ink-600">{c.body}</p>
@@ -113,11 +114,11 @@ export default function Contact() {
                     const active = Boolean(href);
                     return active ? (
                       <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
-                        className="grid h-10 w-10 place-items-center rounded-full border border-cream-200/10 bg-white/5 text-cream-100 transition hover:border-orange hover:bg-orange hover:text-white">
+                        className="grid h-10 w-10 place-items-center rounded-full border border-cream-200/10 bg-white/5 text-cream-100 transition hover:border-orange hover:bg-orange hover:text-teal-950">
                         <Icon className="h-[18px] w-[18px]" />
                       </a>
                     ) : (
-                      <span key={label} aria-label={label} title="Link coming soon"
+                      <span key={label} role="img" aria-label={`${label} — link coming soon`} title="Link coming soon"
                         className="grid h-10 w-10 cursor-not-allowed select-none place-items-center rounded-full border border-cream-200/10 bg-white/5 text-cream-200/50">
                         <Icon className="h-[18px] w-[18px] opacity-60" aria-hidden="true" />
                       </span>

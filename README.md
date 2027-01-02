@@ -13,7 +13,7 @@ online (instructor-led) and offline classroom courses across Beginner, Intermedi
 - Stock-market hero video (`public/videos/stock-market-hero-loop.mp4`, 1920×1080, 16:9, 6.23 s seamless loop) with a JPEG poster fallback
 - Framer Motion (page transitions, scroll progress, mobile menu)
 - Enquiry API in `backend/` (Node HTTP server + Nodemailer SMTP) — emails each enquiry to `tradzone05@gmail.com`, then the frontend opens WhatsApp with a pre-filled message
-- Frontend deploys to Vercel (SPA rewrites included in `vercel.json`); backend runs as a separate Node service
+- Frontend deploys to Vercel (pre-rendered route HTML, clean URLs and a real 404 page); backend runs as a separate Node service
 
 ## Pages
 
@@ -87,9 +87,32 @@ All company-specific values live in **`frontend/src/config/site.js`** — fill i
 
 ## SEO & performance
 
-- Per-page titles/meta descriptions (see `src/hooks/useSEO.js`), Open Graph + Twitter cards,
-  JSON-LD `EducationalOrganization`, semantic HTML, `public/sitemap.xml` + `robots.txt`, SVG favicon/logo.
-- Update `sitemap.xml` / canonical domain if the production domain differs from `tradzone.in`.
+All route metadata lives in **`frontend/src/config/seo.js`** (single source of truth for the React
+app and the build script). The canonical production origin is `https://www.tradzone.in` (the apex
+`tradzone.in` redirects to `www`); override with `VITE_SITE_URL` if it ever changes.
+
+- **Per-route static HTML:** `npm run build` runs `scripts/generate-static-pages.mjs` after
+  `vite build`, writing `about.html`, `courses.html`, `faqs.html`, etc. with unique title,
+  description, canonical, Open Graph/Twitter tags, JSON-LD and a `<noscript>` content fallback.
+  `vercel.json` enables `cleanUrls` so `/about` is served from `about.html`; `404.html` makes
+  unknown paths return a real 404 status while still rendering the React NotFound page.
+- **AI / answer engines:** `public/llms.txt` summarizes verified business details, courses, modes,
+  page URLs and disclaimers for generative/answer engines. Extra FAQ entries cover Tiruvallur,
+  Chennai, online classes, beginner suitability and course topics.
+- **Structured data (JSON-LD):** `EducationalOrganization` (NAP, geo, social profiles, topics),
+  `WebSite`, `WebPage`/`AboutPage`/`CollectionPage`/`ContactPage`/`FAQPage`, `BreadcrumbList`,
+  `Course` item list on `/courses`, `FAQPage` on `/faqs`, `ContactPoint`.
+- **Runtime updates:** `useSEO()` keeps title, description, canonical, robots, OG/Twitter tags and
+  JSON-LD in sync during client-side navigation; the 404 route is `noindex, follow`.
+- **Crawlers:** `dist/sitemap.xml` and `dist/robots.txt` are regenerated on every build with the
+  canonical origin, absolute sitemap URL and `<lastmod>` dates. `public/` holds dev copies.
+- **Images & performance:** hero poster is preloaded (`fetchpriority="high"`), single hero video
+  with `preload="metadata"`, poster fallback, font `display=swap`.
+- **After deploying:** verify the domain in Google Search Console (DNS or set
+  `GOOGLE_SITE_VERIFICATION` at build time and rebuild), submit
+  `https://www.tradzone.in/sitemap.xml`, add the site to Bing Webmaster Tools, and create/claim a
+  Google Business Profile for the Tiruvallur address with the same name, address and phone number.
+  Run Lighthouse/PageSpeed Insights and check Rich Results Test for the JSON-LD.
 
 ## Project structure
 
@@ -97,9 +120,11 @@ All company-specific values live in **`frontend/src/config/site.js`** — fill i
 Tradzone/
   frontend/
     public/          favicon.svg, logo.svg, og-image.svg + og-image.png, robots.txt, sitemap.xml,
+                     llms.txt, apple-touch-icon.png, images/tradzone-logo-mark.webp,
                      videos/stock-market-hero-loop.mp4 + stock-market-hero-loop-poster.jpg
     src/
       config/site.js   ← contact, WhatsApp, maps, socials
+      config/seo.js    ← route metadata, schemas, sitemap source (shared with build script)
       data/            courses.js, faqs.js
       hooks/           useSEO.js
       lib/enquiry.js   validation, Indian mobile normalization, WhatsApp message builder
@@ -109,6 +134,7 @@ Tradzone/
                        SectionHeading, CallToAction, PageHeader, ScrollProgress, Reveal
       pages/           Home, About, Courses, LearningMethods, WhyTradzone, FAQs, Contact, Legal, NotFound
       App.jsx  main.jsx  index.css
+    scripts/         generate-static-pages.mjs (post-build SEO pages, 404, sitemap, robots)
     index.html  package.json  vite.config.js  tailwind.config.js  vercel.json
   backend/
     src/config.js    env-based config (server, CORS, SMTP, rate limits)
@@ -169,4 +195,4 @@ which the static frontend deployment does not serve.
 - [x] Configure SMTP env vars in `backend/.env` and the Vercel API project, set `VITE_API_URL` + `CORS_ORIGINS`
 - [x] Test a real enquiry end-to-end (email to `tradzone05@gmail.com` + WhatsApp prefill)
 - [ ] Legal review of Privacy Policy / Terms (placeholders) and SEBI marketing-claims compliance
-- [ ] Update domain in `public/sitemap.xml` and `public/robots.txt`
+- [x] Update domain in `public/sitemap.xml` and `public/robots.txt`

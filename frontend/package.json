@@ -6,7 +6,7 @@
   "description": "TradZone - stock market education institute website",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-static-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

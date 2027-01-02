@@ -19,7 +19,7 @@ const reasons = [
 ];
 
 export default function WhyTradzone() {
-  useSEO('Why TradZone — Structured Stock Market Education', 'Why choose TradZone: beginner-friendly teaching, structured learning, online and offline modes, practical market examples, financial awareness and risk-management education.');
+  useSEO();
 
   return (
     <>

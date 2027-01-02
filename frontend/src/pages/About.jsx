@@ -14,7 +14,7 @@ const values = [
 ];
 
 export default function About() {
-  useSEO('About Us — TradZone Stock Market Education', 'Learn who TradZone is, our mission and vision, and our philosophy of structured, honest stock market education for beginners to advanced learners.');
+  useSEO();
 
   return (
     <>
@@ -39,7 +39,8 @@ export default function About() {
               including futures and options education and risk management.
             </p>
             <p>
-              Courses are delivered both online, through instructor-led classes, and offline, through classroom-based training.
+              Courses are delivered both online, through instructor-led classes for learners in Chennai, Tiruvallur and
+              across Tamil Nadu, and offline, through classroom-based training at our Tiruvallur (Thiruvallur) centre.
               Whichever mode you choose, the teaching approach stays the same: structured, practical and honest about risk.
             </p>
           </div>

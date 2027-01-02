@@ -40,14 +40,14 @@ const compare = [
 ];
 
 export default function LearningMethods() {
-  useSEO('Learning Methods — Online Classes & Offline Classroom Training', 'TradZone offers stock market education online through instructor-led classes and offline through classroom training. Compare both learning methods.');
+  useSEO();
 
   return (
     <>
       <PageHeader
         title="Learning"
         highlight="Methods"
-        description="One structured curriculum, two ways to learn. Online instructor-led classes, or offline classroom training with direct instructor guidance."
+        description="One structured curriculum, two ways to learn. Online instructor-led classes for learners in Chennai, Tiruvallur and across Tamil Nadu, or offline classroom training at our Tiruvallur centre with direct instructor guidance."
       />
 
       <section className="container-x py-20">
@@ -65,8 +65,9 @@ export default function LearningMethods() {
           </div>
           <Reveal className="mt-10">
             <p className="mx-auto max-w-3xl rounded-2xl border border-line bg-cream-50 px-6 py-5 text-center text-sm leading-relaxed text-ink-600 shadow-card">
-              Batch timings and availability depend on the course level and mode. When you enquire, tell us your preferred
-              mode and schedule constraints — we will confirm what is currently running.
+              Online classes are available to learners in Chennai, Tiruvallur and across Tamil Nadu, while classroom
+              sessions are held at our Tiruvallur centre. Batch timings and availability depend on the course level and mode.
+              When you enquire, tell us your preferred mode and schedule constraints - we will confirm what is currently running.
             </p>
           </Reveal>
         </div>

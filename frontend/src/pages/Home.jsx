@@ -74,10 +74,7 @@ const approach = [
 ];
 
 export default function Home() {
-  useSEO(
-    'TradZone — Stock Market Education for Beginners to Advanced Learners',
-    'Your journey to mastering the markets starts here. TradZone Trading Institute offers structured online and classroom stock market courses — fundamentals, technical analysis, F&O concepts and risk management.'
-  );
+  useSEO();
 
   return (
     <>
@@ -102,8 +99,9 @@ export default function Home() {
                 advanced concepts such as futures and options — with risk management woven through every stage.
               </p>
               <p>
-                Learn online with instructor-led classes, or in person through classroom training. Either way, you get
-                the same structured curriculum, practical demonstrations and honest education — never advice dressed up as teaching.
+                Learn online with instructor-led classes from anywhere in Tamil Nadu — including Chennai — or in person
+                at our Tiruvallur (Thiruvallur) centre. Either way, you get the same structured curriculum, practical
+                demonstrations and honest education — never advice dressed up as teaching.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3.5">
@@ -126,7 +124,7 @@ export default function Home() {
                 >
                   <c.icon className="mx-auto h-8 w-8 text-orange-600" />
                   <p className="mt-3 font-display text-lg font-bold text-teal-900">{c.t}</p>
-                  <p className="mt-1 text-[13px] text-ink-500">{c.s}</p>
+                  <p className="mt-1 text-[13px] text-ink-600">{c.s}</p>
                 </div>
               ))}
               <div className="col-span-2 flex items-center gap-4 rounded-3xl bg-teal-900 p-6 text-cream-50 shadow-lift">

@@ -8,7 +8,7 @@ import useSEO from '../hooks/useSEO.js';
 import { courseLevels } from '../data/courses.js';
 
 export default function Courses() {
-  useSEO('Courses — Beginner, Intermediate & Advanced Stock Market Courses', 'Explore TradZone course levels: Beginner fundamentals (NSE, BSE, demat accounts), Intermediate technical & fundamental analysis, and Advanced futures & options concepts with risk management.');
+  useSEO();
 
   return (
     <>

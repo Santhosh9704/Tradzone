@@ -16,7 +16,7 @@
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3 text-sm font-semibold text-white shadow-orange transition hover:bg-orange-600 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange/35 disabled:opacity-60 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-orange px-6 py-3 text-sm font-semibold text-teal-950 shadow-orange transition hover:bg-orange-600 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange/35 disabled:opacity-60 disabled:pointer-events-none;
   }
   .btn-teal {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal-900 px-6 py-3 text-sm font-semibold text-cream-50 shadow-card transition hover:bg-teal-700 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-teal-200 disabled:opacity-60 disabled:pointer-events-none;
@@ -31,7 +31,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-200/30 bg-white/5 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:border-orange-400 hover:bg-orange/10 hover:text-white hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-orange/30;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full bg-orange/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-700;
+    @apply inline-flex items-center gap-2 rounded-full bg-orange/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-orange-800;
   }
   .eyebrow-dark {
     @apply bg-gold/10 text-gold-light ring-1 ring-gold/25;

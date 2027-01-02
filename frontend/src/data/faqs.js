@@ -1,4 +1,4 @@
-export const faqCategories = ['All', 'Getting Started', 'Courses', 'Classes & Modes', 'Enquiries'];
+export const faqCategories = ['All', 'Getting Started', 'Courses', 'Classes & Modes', 'Locations', 'Enquiries'];
 
 export const faqs = [
   {
@@ -50,5 +50,30 @@ export const faqs = [
     category: 'Classes & Modes',
     q: 'Which learning mode is right for me — online or offline?',
     a: 'Both modes cover the same structured curriculum. Online suits learners who need flexibility and remote access; offline classroom training suits learners who prefer face-to-face interaction and discussion. Our team can help you choose when you enquire.',
+  },
+  {
+    category: 'Getting Started',
+    q: 'What is a stock market course?',
+    a: 'A stock market course is a structured learning programme that teaches how financial markets work — exchanges, instruments, market terminology, chart reading, analysis methods and risk management. TradZone courses cover these topics across Beginner, Intermediate and Advanced levels so learners can build understanding step by step.',
+  },
+  {
+    category: 'Locations',
+    q: 'Where can I learn stock market basics in Thiruvallur?',
+    a: 'TradZone is located in Tiruvallur (Thiruvallur), Tamil Nadu, and offers classroom-based sessions at its centre along with online instructor-led classes. Beginners can start with the Beginner level, which covers stock market fundamentals, NSE and BSE, demat and trading account concepts, market terminology and introduction to charts. See the Contact page for the classroom address and directions.',
+  },
+  {
+    category: 'Locations',
+    q: 'Are stock market classes available in Chennai?',
+    a: 'Yes — TradZone online instructor-led classes are available to learners in Chennai and across Tamil Nadu. Classroom training is available at the TradZone centre in Tiruvallur. Enquire with your preferred mode and course level and we will confirm current batch details.',
+  },
+  {
+    category: 'Courses',
+    q: 'What topics are covered in stock market training?',
+    a: 'TradZone covers 15 core topics across three levels. Beginner: stock market fundamentals, introduction to NSE and BSE, demat and trading account concepts, basic market terminology, introduction to charts. Intermediate: technical analysis, candlestick patterns, chart patterns, technical indicators, fundamental analysis concepts. Advanced: advanced technical analysis, futures and options concepts, derivatives education, advanced market concepts, risk management.',
+  },
+  {
+    category: 'Classes & Modes',
+    q: 'Is stock market training suitable for working professionals?',
+    a: 'TradZone online instructor-led classes offer flexible access, which can suit working professionals learning around their routine. Classroom training is also available in Tiruvallur. Batch timings and availability depend on the course level and mode — enquire with your schedule and we will confirm what is currently running.',
   },
 ];

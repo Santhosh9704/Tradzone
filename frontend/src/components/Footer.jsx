@@ -27,14 +27,14 @@ function Social({ href, label, Icon }) {
   if (active) {
     return (
       <a href={href} target="_blank" rel="noreferrer" aria-label={label}
-        className="grid h-10 w-10 place-items-center rounded-full border border-cream-200/10 bg-white/5 text-cream-100 transition hover:border-orange hover:bg-orange hover:text-white">
+        className="grid h-10 w-10 place-items-center rounded-full border border-cream-200/10 bg-white/5 text-cream-100 transition hover:border-orange hover:bg-orange hover:text-teal-950">
         <Icon className="h-[18px] w-[18px]" />
       </a>
     );
   }
   // Placeholder: icon shown but not clickable until a real URL is configured.
   return (
-    <span aria-label={label} title="Link coming soon"
+    <span role="img" aria-label={`${label} — link coming soon`} title="Link coming soon"
       className="grid h-10 w-10 cursor-not-allowed select-none place-items-center rounded-full border border-cream-200/10 bg-white/5 text-cream-200/50">
       <Icon className="h-[18px] w-[18px] opacity-60" aria-hidden="true" />
     </span>
@@ -59,7 +59,8 @@ export default function Footer() {
             <Logo dark />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream-200/70">
               TradZone Trading Institute helps beginners, students and aspiring
-              traders build structured market knowledge — online and in the classroom.
+              traders in Tiruvallur, Chennai and across Tamil Nadu build structured market
+              knowledge - online and in the classroom.
             </p>
             {hasSocials && (
               <div className="mt-6 flex gap-3">
@@ -114,11 +115,13 @@ export default function Footer() {
                   href={mapsLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="View TradZone location on Google Maps"
                   className="flex items-start gap-3 transition hover:text-orange-300"
                 >
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <span>{addressLines.length ? addressLines.join(', ') : 'Classroom address to be announced — enquire for details.'}</span>
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    {addressLines.length ? addressLines.join(', ') : 'Classroom address to be announced - enquire for details.'}
+                    <span className="sr-only"> (opens Google Maps in a new tab)</span>
+                  </span>
                 </a>
               </li>
               {mapsDirectionsLink() && (

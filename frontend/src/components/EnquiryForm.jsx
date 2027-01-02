@@ -164,7 +164,7 @@ export default function EnquiryForm() {
         <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink-600">
           Your enquiry has been submitted successfully! Your WhatsApp chat is ready. Please send the prepared message.
         </p>
-        <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-ink-500">
+        <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-ink-600">
           We&apos;ve received your details for <strong className="text-teal-900">{submitted.course}</strong> ({submitted.mode})
           and emailed them to our team.
         </p>
@@ -216,7 +216,7 @@ export default function EnquiryForm() {
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         {field('Course Interest *', 'course',
-          <select id="course" name="course" value={values.course} onChange={set('course')} className={`input ${errors.course ? 'input-error' : ''} ${!values.course ? '!text-ink-400' : ''}`} aria-invalid={Boolean(errors.course)}>
+          <select id="course" name="course" value={values.course} onChange={set('course')} className={`input ${errors.course ? 'input-error' : ''} ${!values.course ? '!text-ink-600' : ''}`} aria-invalid={Boolean(errors.course)}>
             <option value="" disabled>Select a course</option>
             {courseOptionList.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>,
@@ -259,7 +259,7 @@ export default function EnquiryForm() {
       <button type="submit" disabled={status === 'submitting'} aria-busy={status === 'submitting'} className="btn-primary mt-7 w-full !py-3.5 !text-[15px]">
         {status === 'submitting' ? (<><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Sending your enquiry…</>) : (<><Send className="h-4 w-4" aria-hidden="true" /> Submit Enquiry</>)}
       </button>
-      <p className="mt-4 text-center text-[12.5px] leading-relaxed text-ink-500">
+      <p className="mt-4 text-center text-[12.5px] leading-relaxed text-ink-600">
         By submitting, you agree to be contacted about TradZone courses. We respect your privacy — see our{' '}
         <a href="/privacy-policy" className="underline hover:text-orange-700">Privacy Policy</a>.
       </p>

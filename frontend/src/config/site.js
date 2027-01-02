@@ -7,8 +7,9 @@ export const siteConfig = {
   name: 'TradZone',
   tagline: 'Master the Markets',
   description:
-    'TradZone Trading Institute offers structured stock market education through online and classroom courses for beginners, intermediate and advanced learners.',
+    'TradZone Trading Institute offers structured stock market education through online and classroom courses for beginners, intermediate and advanced learners in Tiruvallur, Tamil Nadu.',
   logo: '/images/tradzone-logo.jpeg',
+  logoMark: '/images/tradzone-logo-mark.webp',
 
   // Company contact information (configurable — verify locality spelling before final publish).
   phoneDisplay: '79047 59527',
